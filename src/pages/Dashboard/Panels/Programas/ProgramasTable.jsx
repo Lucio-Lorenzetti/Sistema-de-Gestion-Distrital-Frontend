@@ -1,5 +1,6 @@
 // src/pages/Dashboard/Panels/Programas/ProgramasTable.jsx
 import React, { useState, useMemo } from 'react';
+import { confirmar } from '../../../../store/useConfirmStore';
 import { Link } from 'react-router-dom';
 import { ClipboardList, ChevronLeft, ChevronRight, Eye, Pencil, Send, Download, MessageSquare, Undo2, CheckCircle2, XCircle, BadgeCheck, Trash2, Info } from 'lucide-react';
 import FiltroDropdown from './FiltroDropdown';
@@ -207,7 +208,13 @@ const ProgramasTable = ({ programas, isLoading, onEstadoActualizado }) => {
     };
 
     const handleEliminar = async (programa) => {
-        if (!window.confirm(`¿Eliminar el programa "${programa.titulo}"? Vas a poder restaurarlo desde la papelera.`)) {
+        const confirmado = await confirmar({
+            titulo: 'Eliminar programa',
+            mensaje: `¿Eliminar el programa "${programa.titulo}"? Vas a poder restaurarlo desde la papelera.`,
+            confirmarTexto: 'Eliminar',
+            peligro: true,
+        });
+        if (!confirmado) {
             return;
         }
         setEliminandoId(programa.id);

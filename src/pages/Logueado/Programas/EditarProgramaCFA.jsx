@@ -1,5 +1,6 @@
 // src/pages/Logueado/Programas/EditarProgramaCFA.jsx
 import React, { useState, useMemo, useRef, useEffect } from 'react';
+import { confirmar } from '../../../store/useConfirmStore';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { CalendarDays, RefreshCw, Send, MapPin, Wallet, Bus } from 'lucide-react';
 import api from '../../../api/axios';
@@ -239,7 +240,7 @@ const EditarProgramaCFA = () => {
         setDiaActivoId(nuevoDiaId);
     };
 
-    const handleGenerarPlantillaTodas = () => {
+    const handleGenerarPlantillaTodas = async () => {
         const inicio = parseFechaLocal(fechaInicio);
         const fin = parseFechaLocal(fechaFin);
 
@@ -254,7 +255,12 @@ const EditarProgramaCFA = () => {
 
         const hayContenido = Object.values(contenidosPorDia).some((html) => html?.replace(/<[^>]+>/g, '').trim())
             || contenidoRef.current?.innerText?.trim();
-        if (hayContenido && !window.confirm('Esto va a reemplazar el contenido de todos los días. ¿Continuar?')) {
+        if (hayContenido && !(await confirmar({
+            titulo: 'Reemplazar contenido',
+            mensaje: 'Esto va a reemplazar el contenido de todos los días.',
+            confirmarTexto: 'Reemplazar',
+            peligro: true,
+        }))) {
             return;
         }
 

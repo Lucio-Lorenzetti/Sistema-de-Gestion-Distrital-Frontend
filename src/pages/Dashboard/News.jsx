@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { useAuthorizedFetch } from '../../hooks/useAuthorizedFetch';
 import MetricCard from '../../components/ui/MetricCard';
+import { confirmar } from '../../store/useConfirmStore';
 import EstadoBadge from '../../components/ui/EstadoBadge';
 import imgDefault from '../../assets/noticia-default.jpg';
 import { usePapeleraNoticias } from './Panels/Noticias/usePapeleraNoticias';
@@ -222,7 +223,7 @@ const News = () => {
                                                         <Eye size={13} />
                                                     </button>
                                                     <button
-                                                        onClick={() => { if (window.confirm('¿Estás seguro de eliminar esta noticia?')) handleEliminar(noticia.id); }}
+                                                        onClick={async () => { if (await confirmar({ titulo: 'Eliminar noticia', mensaje: '¿Estás seguro de eliminar esta noticia?', confirmarTexto: 'Eliminar', peligro: true })) handleEliminar(noticia.id); }}
                                                         className="p-1.5 rounded-lg border border-scout-border hover:bg-scout-accent-light text-scout-muted hover:text-scout-accent transition-colors cursor-pointer"
                                                         title="Eliminar"
                                                     >

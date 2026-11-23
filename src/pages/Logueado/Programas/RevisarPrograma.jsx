@@ -1,5 +1,6 @@
 // src/pages/Logueado/Programas/RevisarPrograma.jsx
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { confirmar } from '../../../store/useConfirmStore';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Layers, Users, Tag, MessageSquarePlus, Lock, MessagesSquare, Download, BadgeCheck, CheckCircle2, XCircle, Pencil } from 'lucide-react';
 import { useAuthStore } from '../../../store/useAuthStore';
@@ -262,7 +263,12 @@ const RevisarPrograma = () => {
             return;
         }
 
-        if (!window.confirm('El programa vuelve a borrador para poder corregirlo. Los comentarios se conservan. Cuando termines, tenés que volver a enviarlo a revisión. ¿Continuar?')) return;
+        const confirmado = await confirmar({
+            titulo: 'Volver a borrador',
+            mensaje: 'El programa vuelve a borrador para poder corregirlo. Los comentarios se conservan. Cuando termines, tenés que volver a enviarlo a revisión.',
+            confirmarTexto: 'Volver a borrador',
+        });
+        if (!confirmado) return;
 
         setAccionandoEstado(true);
         setError(null);

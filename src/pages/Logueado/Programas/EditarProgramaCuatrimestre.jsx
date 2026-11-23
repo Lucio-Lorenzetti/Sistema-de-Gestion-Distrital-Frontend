@@ -1,5 +1,6 @@
 // src/pages/Logueado/Programas/EditarProgramaCuatrimestre.jsx
 import React, { useState, useMemo, useRef, useEffect } from 'react';
+import { confirmar } from '../../../store/useConfirmStore';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { CalendarDays, RefreshCw, Send } from 'lucide-react';
 import api from '../../../api/axios';
@@ -165,7 +166,7 @@ const EditarProgramaCuatrimestre = () => {
         setFormData((prev) => ({ ...prev, [name]: value }));
     };
 
-    const handleGenerarPlantilla = () => {
+    const handleGenerarPlantilla = async () => {
         const inicio = parseFechaLocal(fechaInicio);
         const fin = parseFechaLocal(fechaFin);
 
@@ -179,7 +180,12 @@ const EditarProgramaCuatrimestre = () => {
         }
 
         const hayContenido = contenidoRef.current?.innerText?.trim();
-        if (hayContenido && !window.confirm('Esto va a reemplazar el contenido actual del programa. ¿Continuar?')) {
+        if (hayContenido && !(await confirmar({
+            titulo: 'Reemplazar contenido',
+            mensaje: 'Esto va a reemplazar el contenido actual del programa.',
+            confirmarTexto: 'Reemplazar',
+            peligro: true,
+        }))) {
             return;
         }
 

@@ -7,6 +7,7 @@ import {
   ExternalLink, Zap, Unlock, X, Clock
 } from 'lucide-react';
 import MetricCard from '../../components/ui/MetricCard';
+import { confirmar } from '../../store/useConfirmStore';
 import EstadoBadge from '../../components/ui/EstadoBadge';
 import { usePapeleraCursos } from './Panels/Cursos/usePapeleraCursos';
 import PapeleraCursosTable from './Panels/Cursos/PapeleraCursosTable';
@@ -294,7 +295,7 @@ const GestionCursos = () => {
                             <Edit3 size={13} />
                           </Link>
                           <button
-                            onClick={() => { if (window.confirm('¿Estás seguro de eliminar este curso?')) handleEliminar(curso.id); }}
+                            onClick={async () => { if (await confirmar({ titulo: 'Eliminar curso', mensaje: '¿Estás seguro de eliminar este curso?', confirmarTexto: 'Eliminar', peligro: true })) handleEliminar(curso.id); }}
                             className="p-1.5 rounded-lg border border-scout-border hover:bg-scout-accent-light text-scout-muted hover:text-scout-accent transition-colors cursor-pointer"
                             title="Eliminar"
                           >

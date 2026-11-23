@@ -7,6 +7,7 @@ import { useAuthStore } from './store/useAuthStore';
 import PublicLayout from './components/layouts/PublicLayout';
 import MainLayout from './components/layouts/MainLayout';
 import RequierePermiso from './components/layouts/RequierePermiso';
+import ConfirmDialog from './components/ui/ConfirmDialog';
 
 // Todo lo demás es lazy: cada página pesa su propio chunk y solo se descarga
 // cuando se navega a esa ruta, en vez de meter las ~25 páginas del sistema en
@@ -111,6 +112,7 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <ConfirmDialog />
       <Suspense fallback={<CargandoPagina />}>
       <Routes>
         {/* 1. CONTEXTO PÚBLICO (Accesible para todos) */}

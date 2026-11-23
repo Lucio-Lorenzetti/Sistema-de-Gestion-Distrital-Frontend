@@ -1,5 +1,6 @@
 // src/pages/Dashboard/MiPerfil.jsx
 import React, { useState, useRef } from 'react';
+import { confirmar } from '../../store/useConfirmStore';
 import { UserCircle, KeyRound, Camera, Trash2, ShieldPlus, ClipboardList, X } from 'lucide-react';
 import { useAuthStore } from '../../store/useAuthStore';
 import { useAuthorizedFetch } from '../../hooks/useAuthorizedFetch';
@@ -169,7 +170,13 @@ const MiPerfil = () => {
     };
 
     const handleRenunciarRol = async (rol) => {
-        if (!window.confirm(`¿Renunciar al rol "${rol.nombre}"? Podés volver a pedirlo cuando quieras.`)) return;
+        const confirmado = await confirmar({
+            titulo: 'Renunciar al rol',
+            mensaje: `¿Renunciar al rol "${rol.nombre}"? Podés volver a pedirlo cuando quieras.`,
+            confirmarTexto: 'Renunciar',
+            peligro: true,
+        });
+        if (!confirmado) return;
         setErrorRoles(null);
         setRenunciandoId(rol.id);
         try {

@@ -1,5 +1,6 @@
 // src/pages/Logueado/Programas/CrearProgramaCuatrimestre.jsx
 import React, { useState, useMemo, useRef, useEffect } from 'react';
+import { confirmar } from '../../../store/useConfirmStore';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { CalendarDays, RefreshCw, Send, ArrowLeft } from 'lucide-react';
 import api from '../../../api/axios';
@@ -132,7 +133,7 @@ const CrearProgramaCuatrimestre = () => {
         );
     }
 
-    const handleGenerarPlantilla = () => {
+    const handleGenerarPlantilla = async () => {
         const inicio = parseFechaLocal(fechaInicio);
         const fin = parseFechaLocal(fechaFin);
 
@@ -146,7 +147,12 @@ const CrearProgramaCuatrimestre = () => {
         }
 
         const hayContenido = contenidoRef.current?.innerText?.trim();
-        if (hayContenido && !window.confirm('Esto va a reemplazar el contenido que ya escribiste. ¿Continuar?')) {
+        if (hayContenido && !(await confirmar({
+            titulo: 'Reemplazar contenido',
+            mensaje: 'Esto va a reemplazar el contenido que ya escribiste.',
+            confirmarTexto: 'Reemplazar',
+            peligro: true,
+        }))) {
             return;
         }
 

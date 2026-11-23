@@ -1,6 +1,7 @@
 // src/components/ui/AvisoAutoguardado.jsx
 // Franja de estado del autoguardado de un formulario (ver hooks/useAutoguardado.js).
 import { Check, History } from 'lucide-react';
+import { confirmar } from '../../store/useConfirmStore';
 
 const hace = (ms) => {
     const seg = Math.max(0, Math.round((Date.now() - ms) / 1000));
@@ -24,8 +25,14 @@ const AvisoAutoguardado = ({ restaurado, restauradoEn, guardadoEn, descartar, no
                 </p>
                 <button
                     type="button"
-                    onClick={() => {
-                        if (window.confirm('¿Descartar el borrador y empezar de cero?')) descartar();
+                    onClick={async () => {
+                        const confirmado = await confirmar({
+                            titulo: 'Descartar borrador',
+                            mensaje: '¿Descartar el borrador y empezar de cero?',
+                            confirmarTexto: 'Descartar',
+                            peligro: true,
+                        });
+                        if (confirmado) descartar();
                     }}
                     className="text-[10px] font-black uppercase tracking-widest text-scout-accent hover:underline cursor-pointer shrink-0"
                 >

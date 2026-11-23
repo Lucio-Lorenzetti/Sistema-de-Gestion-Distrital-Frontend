@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { useAuthorizedFetch } from '../../hooks/useAuthorizedFetch';
 import MetricCard from '../../components/ui/MetricCard';
+import { confirmar } from '../../store/useConfirmStore';
 import { usePapeleraDocumentacion } from './Panels/Documentacion/usePapeleraDocumentacion';
 import PapeleraDocumentacionTable from './Panels/Documentacion/PapeleraDocumentacionTable';
 
@@ -232,7 +233,7 @@ const Bibliografia = () => {
                                                         <Eye size={13} />
                                                     </button>
                                                     <button
-                                                        onClick={() => { if (window.confirm('¿Estás seguro de eliminar este documento?')) handleEliminar(item.id); }}
+                                                        onClick={async () => { if (await confirmar({ titulo: 'Eliminar documento', mensaje: '¿Estás seguro de eliminar este documento?', confirmarTexto: 'Eliminar', peligro: true })) handleEliminar(item.id); }}
                                                         className="p-1.5 rounded-lg border border-scout-border hover:bg-scout-accent-light text-scout-muted hover:text-scout-accent transition-colors cursor-pointer"
                                                         title="Eliminar"
                                                     >

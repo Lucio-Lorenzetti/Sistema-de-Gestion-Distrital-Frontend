@@ -1,5 +1,6 @@
 // src/pages/Dashboard/Panels/Usuarios/UsuariosTable.jsx
 import React, { useState, useMemo } from 'react';
+import { confirmar } from '../../../../store/useConfirmStore';
 import { Users, Trash2, ShieldPlus, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useAuthStore } from '../../../../store/useAuthStore';
 import { useAuthorizedFetch } from '../../../../hooks/useAuthorizedFetch';
@@ -77,7 +78,13 @@ const UsuariosTable = ({ usuarios, isLoading, onCambio, grupos = [], ramas = [] 
     const handleFiltroRamaChange = (key) => { setFiltroRama(key); setCurrentPage(1); };
 
     const handleEliminar = async (usuario) => {
-        if (!window.confirm(`¿Eliminar la cuenta de "${usuario.name}"? Se puede restaurar después desde la Papelera.`)) {
+        const confirmado = await confirmar({
+            titulo: 'Eliminar cuenta',
+            mensaje: `¿Eliminar la cuenta de "${usuario.name}"? Se puede restaurar después desde la Papelera.`,
+            confirmarTexto: 'Eliminar',
+            peligro: true,
+        });
+        if (!confirmado) {
             return;
         }
         setEliminandoId(usuario.id);

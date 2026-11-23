@@ -5,6 +5,16 @@
 // tipo: 'nuevo' | 'mejora' | 'fix'
 export const CHANGELOG = [
   {
+    version: '1.4.0',
+    fecha: '2026-11-22',
+    titulo: 'Confirmaciones dentro del sitio y PDF de programas',
+    cambios: [
+      { tipo: 'mejora', texto: 'Las confirmaciones (eliminar un curso, noticia, documento, programa o cuenta, renunciar a un rol, vaciar errores, descartar un borrador, reemplazar contenido con la plantilla y volver un programa a borrador) ahora aparecen como un modal en el centro de la pantalla, con el mismo estilo del sitio, en lugar del cuadro del navegador.' },
+      { tipo: 'mejora', texto: 'En las acciones que borran algo el botón es rojo y el foco arranca en "Cancelar". Se cancela con el botón, la X, tocando afuera o con Esc.' },
+      { tipo: 'mejora', texto: 'PDF del programa: el lugar, el valor y el transporte pasan al encabezado, junto al grupo, la rama, las fechas y el tipo, y ya no hay una sección aparte de "Información adicional". Se quitó el nombre del autor.' },
+    ],
+  },
+  {
     version: '1.3.2',
     fecha: '2026-11-22',
     titulo: 'Programas del Developer según sus roles',

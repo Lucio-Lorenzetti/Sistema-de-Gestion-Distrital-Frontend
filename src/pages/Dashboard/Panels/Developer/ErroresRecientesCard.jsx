@@ -1,5 +1,6 @@
 // src/pages/Dashboard/Panels/Developer/ErroresRecientesCard.jsx
 import { Trash2 } from 'lucide-react';
+import { confirmar } from '../../../../store/useConfirmStore';
 import Pagination from '../../../../components/ui/Pagination';
 import { usePaginatedFilter } from '../../../../hooks/usePaginatedFilter';
 import { tiempoRelativo } from '../../../../utils/tiempo';
@@ -16,7 +17,13 @@ const ErroresRecientesCard = ({ errores = [], isLoading, onVaciar, vaciando = fa
     });
 
     const handleVaciar = async () => {
-        if (!window.confirm('¿Vaciar los errores recientes? Se borra este registro del panel (no los logs del hosting).')) return;
+        const confirmado = await confirmar({
+            titulo: 'Vaciar errores recientes',
+            mensaje: '¿Vaciar los errores recientes? Se borra este registro del panel (no los logs del hosting).',
+            confirmarTexto: 'Vaciar',
+            peligro: true,
+        });
+        if (!confirmado) return;
         try {
             await onVaciar();
             setPage(1); // si no, un error nuevo podría quedar en una página que ya no existe
