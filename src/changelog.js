@@ -5,6 +5,15 @@
 // tipo: 'nuevo' | 'mejora' | 'fix'
 export const CHANGELOG = [
   {
+    version: '1.5.0',
+    fecha: '2026-11-22',
+    titulo: 'Aviso por mail de cada versión nueva',
+    cambios: [
+      { tipo: 'nuevo', texto: 'Cada vez que el sistema pasa a una versión nueva (cambie el primer, el segundo o el tercer número), el Director y todos los usuarios con el rol Developer reciben un mail con la versión y el título de las novedades.' },
+      { tipo: 'mejora', texto: 'El aviso sale solo al terminar el deploy en producción y una sola vez por versión: si el número no cambió, o es más viejo que el último avisado (por ejemplo, tras volver atrás un deploy), no se manda nada.' },
+    ],
+  },
+  {
     version: '1.4.0',
     fecha: '2026-11-22',
     titulo: 'Confirmaciones dentro del sitio y PDF de programas',
