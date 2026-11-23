@@ -4,7 +4,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { ClipboardList, Send } from 'lucide-react';
 import { useAuthStore } from '../../../store/useAuthStore';
 import Select from '../../../components/ui/Select';
-import { getPermisos } from '../../../utils/permisos';
+import { getPermisos, getRoleNames } from '../../../utils/permisos';
 import { useRamasCatalogo } from '../../Dashboard/Panels/Usuarios/useRamasCatalogo';
 import { useGruposCatalogo } from '../../Dashboard/Panels/Programas/useGruposCatalogo';
 import AvisoAutoguardado from '../../../components/ui/AvisoAutoguardado';
@@ -30,9 +30,10 @@ const CrearPrograma = () => {
     const [tipo, setTipo] = useState(borrador?.datos.tipo ?? null);
 
     // Rama y grupo del programa: para un Educador salen de su rol (el back los
-    // toma del usuario y no los deja cambiar). Solo el Developer, que no tiene
-    // rama propia, los elige acá.
-    const esDeveloper = getPermisos(user).esDeveloper;
+    // toma del usuario y no los deja cambiar). Solo el Developer que no es
+    // Educador, y por eso no tiene rama propia, los elige acá. Si además tiene el
+    // rol de Educador, se comporta como cualquier otro: salen de ese rol.
+    const eligeUbicacion = getPermisos(user).esDeveloper && !getRoleNames(user).includes('educador');
     const { catalogoRamas } = useRamasCatalogo();
     const { catalogoGrupos } = useGruposCatalogo();
     const [ramaId, setRamaId] = useState(borrador?.datos.ramaId ?? user?.rama_id ?? '');
@@ -58,7 +59,7 @@ const CrearPrograma = () => {
             return;
         }
 
-        if (esDeveloper && (!ramaId || !grupoId)) {
+        if (eligeUbicacion && (!ramaId || !grupoId)) {
             setError('Elegí la rama y el grupo a los que pertenece el programa.');
             return;
         }
@@ -77,7 +78,7 @@ const CrearPrograma = () => {
             state: {
                 titulo, educadoresACargo, diagnostico, objetivos, tipo,
                 // Solo viajan si los eligió el Developer; para el resto el back los ignora.
-                ...(esDeveloper ? { rama_id: Number(ramaId), grupo_id: Number(grupoId) } : {}),
+                ...(eligeUbicacion ?{ rama_id: Number(ramaId), grupo_id: Number(grupoId) } : {}),
             },
         });
     };
@@ -156,7 +157,7 @@ Fernando perez millan (San Bernardo Leal) - I.M.`}
                                 />
                             </div>
 
-                            {esDeveloper && (
+                            {eligeUbicacion && (
                                 <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-4 px-4 pt-4 pb-0 rounded-2xl border border-scout-primary/30 bg-scout-primary/5">
                                     <p className="sm:col-span-2 text-xs font-bold text-scout-muted leading-relaxed mb-4">
                                         Como Developer elegís a qué rama y grupo pertenece el programa. Para el resto de los usuarios sale de su rol.

@@ -5,6 +5,16 @@
 // tipo: 'nuevo' | 'mejora' | 'fix'
 export const CHANGELOG = [
   {
+    version: '1.3.2',
+    fecha: '2026-11-22',
+    titulo: 'Programas del Developer según sus roles',
+    cambios: [
+      { tipo: 'fix', texto: 'El listado de Programas del Developer salía vacío porque se lo trataba como un Educador sin rama ni grupo. Ahora, si no tiene un rol de grupo, ve todos los programas del distrito, igual que el Director.' },
+      { tipo: 'mejora', texto: 'Un Developer que suma el rol de Educador o de Jefe de Grupo ve y hace lo mismo que cualquier otro con ese rol. Al crear un programa siendo Educador ya no se le pregunta la rama ni el grupo: salen de su rol.' },
+      { tipo: 'fix', texto: 'Al asignar o quitar un rol a mano desde Usuarios, la rama y el grupo del Educador no se actualizaban, y esa persona no veía ni gestionaba los programas de su grupo.' },
+    ],
+  },
+  {
     version: '1.3.1',
     fecha: '2026-11-12',
     titulo: 'Reenviar el mail de recuperación',
