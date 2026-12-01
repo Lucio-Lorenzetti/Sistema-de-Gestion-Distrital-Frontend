@@ -1,8 +1,10 @@
 // src/pages/Dashboard/Panels/Programas/ProgramasTable.jsx
+import { useFiltroUrl } from '../../../../hooks/useFiltroUrl';
+import { usePaginaPorFiltro } from '../../../../hooks/usePaginaPorFiltro';
 import React, { useState, useMemo } from 'react';
 import { confirmar } from '../../../../store/useConfirmStore';
 import { Link } from 'react-router-dom';
-import { ClipboardList, ChevronLeft, ChevronRight, Eye, Pencil, Send, Download, MessageSquare, Undo2, CheckCircle2, XCircle, BadgeCheck, Trash2, Info } from 'lucide-react';
+import { X, ClipboardList, ChevronLeft, ChevronRight, Eye, Pencil, Send, Download, MessageSquare, Undo2, CheckCircle2, XCircle, BadgeCheck, Trash2, Info } from 'lucide-react';
 import FiltroDropdown from './FiltroDropdown';
 import EstadoBadge from '../../../../components/ui/EstadoBadge';
 import RechazarProgramaModal from '../../../../components/ui/RechazarProgramaModal';
@@ -37,10 +39,13 @@ const ProgramasTable = ({ programas, isLoading, onEstadoActualizado }) => {
     const { authorizedFetch } = useAuthorizedFetch();
     const user = useAuthStore((state) => state.user);
 
-    const [currentPage, setCurrentPage] = useState(1);
-    const [filtroEstado, setFiltroEstado] = useState('Todos');
+    // El estado y "solo mis programas" viven en la dirección: los cambian el desplegable y
+    // las tarjetas de métricas (ver MetricCard). Grupo y rama siguen siendo locales.
+    const [filtroEstado, setFiltroEstado] = useFiltroUrl('estado', 'Todos', FILTROS_ESTADO.map((f) => f.key));
+    const [filtroAutor, setFiltroAutor] = useFiltroUrl('autor', 'todos', ['todos', 'yo']);
     const [filtroGrupo, setFiltroGrupo] = useState('Todos');
     const [filtroRama, setFiltroRama] = useState('Todas');
+    const [currentPage, setCurrentPage] = usePaginaPorFiltro(`${filtroEstado}|${filtroAutor}`);
     const [expandedId, setExpandedId] = useState(null);
     const [enviandoId, setEnviandoId] = useState(null);
     const [volviendoId, setVolviendoId] = useState(null);
@@ -66,6 +71,7 @@ const ProgramasTable = ({ programas, isLoading, onEstadoActualizado }) => {
 
     const programasFiltrados = programas.filter((p) => {
         if (filtroEstado !== 'Todos' && p.estado !== filtroEstado) return false;
+        if (filtroAutor === 'yo' && Number(p.owner?.id) !== Number(user?.id)) return false;
         if (filtroGrupo !== 'Todos' && p.grupo?.nombre !== filtroGrupo) return false;
         if (filtroRama !== 'Todas' && p.rama?.nombre !== filtroRama) return false;
         return true;
@@ -250,14 +256,25 @@ const ProgramasTable = ({ programas, isLoading, onEstadoActualizado }) => {
     };
 
     return (
-        <div className="bg-scout-bg-card rounded-[2rem] border border-scout-border p-5 sm:p-8 shadow-sm flex flex-col" style={{ minHeight: 0 }}>
+        <div id="listado" className="scroll-mt-4 bg-scout-bg-card rounded-[2rem] border border-scout-border p-5 sm:p-8 shadow-sm flex flex-col" style={{ minHeight: 0 }}>
             {error && (
                 <div className="mb-5 px-5 py-4 bg-scout-accent-light border border-scout-accent/20 rounded-2xl text-xs font-bold text-scout-accent uppercase tracking-wide shrink-0">
                     {error}
                 </div>
             )}
             <div className="flex items-center justify-between shrink-0 flex-wrap gap-3">
-                <h2 className="text-xl font-black uppercase tracking-tight text-scout-primary shrink-0">Programas</h2>
+                <div className="flex items-center gap-3 flex-wrap">
+                    <h2 className="text-xl font-black uppercase tracking-tight text-scout-primary shrink-0">Programas</h2>
+                    {filtroAutor === 'yo' && (
+                        <button
+                            type="button"
+                            onClick={() => setFiltroAutor('todos')}
+                            className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-scout-primary/10 text-scout-primary hover:bg-scout-primary/20 transition-colors cursor-pointer"
+                        >
+                            Solo mis programas <X size={11} />
+                        </button>
+                    )}
+                </div>
                 <div className="flex items-center gap-2 flex-wrap">
                     {gruposDisponibles.length > 1 && (
                         <FiltroDropdown options={opcionesGrupo} value={filtroGrupo} onChange={handleFiltroGrupoChange} />

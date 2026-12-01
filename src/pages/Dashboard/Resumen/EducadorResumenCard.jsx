@@ -1,4 +1,5 @@
 // src/pages/Dashboard/Resumen/EducadorResumenCard.jsx
+import { Link } from 'react-router-dom';
 import { UserCircle2, Layers, Users as UsersIcon } from 'lucide-react';
 import { useUserRole } from '../../../hooks/useUserRole';
 import { useProgramas } from '../Panels/Programas/useProgramas';
@@ -39,18 +40,21 @@ const EducadorResumenCard = () => {
                 <p className="text-xs font-bold text-scout-muted uppercase tracking-tight">Todavía no subiste ningún programa.</p>
             ) : (
                 <div className="grid grid-cols-3 gap-3">
-                    <div className="text-center">
-                        <p className="text-2xl font-black text-scout-ink">{misBorradores}</p>
-                        <p className="text-[9px] font-bold text-scout-muted uppercase tracking-widest">Borrador</p>
-                    </div>
-                    <div className="text-center">
-                        <p className="text-2xl font-black text-scout-ink">{misEnRevision}</p>
-                        <p className="text-[9px] font-bold text-scout-muted uppercase tracking-widest">Revisión</p>
-                    </div>
-                    <div className="text-center">
-                        <p className="text-2xl font-black text-scout-ink">{misPublicados}</p>
-                        <p className="text-[9px] font-bold text-scout-muted uppercase tracking-widest">Publicados</p>
-                    </div>
+                    {[
+                        { cantidad: misBorradores, etiqueta: 'Borrador', estado: 'borrador' },
+                        { cantidad: misEnRevision, etiqueta: 'Revisión', estado: 'enviado' },
+                        { cantidad: misPublicados, etiqueta: 'Publicados', estado: 'aprobado' },
+                    ].map(({ cantidad, etiqueta, estado }) => (
+                        // Cuenta solo SUS programas, así que el enlace también filtra por autor.
+                        <Link
+                            key={estado}
+                            to={`/gestion-programas?estado=${estado}&autor=yo`}
+                            className="text-center rounded-2xl py-2 border border-transparent hover:border-scout-primary hover:bg-scout-primary/5 transition-colors focus-visible:outline-2 focus-visible:outline-scout-primary"
+                        >
+                            <p className="text-2xl font-black text-scout-ink">{cantidad}</p>
+                            <p className="text-[9px] font-bold text-scout-muted uppercase tracking-widest">{etiqueta}</p>
+                        </Link>
+                    ))}
                 </div>
             )}
         </div>

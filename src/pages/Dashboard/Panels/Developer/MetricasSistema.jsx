@@ -54,28 +54,28 @@ const MetricasSistema = ({ metricas, isLoading, isError }) => {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:col-span-3">
                 <MetricCard
                     icon={<Users />}
-                    title="Usuarios"
+                    to="/usuarios" title="Usuarios"
                     value={`${usuarios.total} Registrados`}
                     sub={`${usuarios.activos} activos`}
                     color="border-scout-primary"
                 />
                 <MetricCard
                     icon={<UserCheck />}
-                    title="Pendientes de aprobación"
+                    to="/usuarios?filtro=pendientes" title="Pendientes de aprobación"
                     value={`${usuarios.pendientes_de_aprobacion} Cuentas`}
                     sub={`${usuarios.solicitudes_de_rol_pendientes} solicitudes de rol por resolver`}
                     color="border-scout-muted"
                 />
                 <MetricCard
                     icon={<MailWarning />}
-                    title="Sin verificar el correo"
+                    to="/usuarios?filtro=sin-verificar" title="Sin verificar el correo"
                     value={`${usuarios.sin_verificar_correo} Cuentas`}
                     sub="No pueden ingresar hasta verificarlo"
                     color="border-scout-muted"
                 />
                 <MetricCard
                     icon={<FileText />}
-                    title="Programas"
+                    to="/gestion-programas" title="Programas"
                     value={`${programas.total} En Sistema`}
                     sub={Object.entries(programas.por_estado)
                         .map(([estado, n]) => `${n} ${ETIQUETA_ESTADO[estado].toLowerCase()}`)

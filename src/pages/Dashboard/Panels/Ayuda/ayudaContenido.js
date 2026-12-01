@@ -20,6 +20,14 @@ export const SECCIONES_AYUDA = [
                 ],
             },
             {
+                subtitulo: 'Los números del panel',
+                items: [
+                    'Las tarjetas con números (por ejemplo "En Revisión" o "Cursos Abiertos") son botones: al tocarlas te llevan a la lista de eso, ya filtrada. Las reconocés por la flechita en la esquina.',
+                    'Si la tarjeta está en la misma pantalla que la tabla, solo se filtra la tabla y la tarjeta queda resaltada. Tocala otra vez para quitar el filtro.',
+                    'Tus propios números de "Mis Programas" te llevan a Programas con el aviso "Solo mis programas"; tocá el aviso para ver también los de tu grupo.',
+                ],
+            },
+            {
                 subtitulo: 'Roles múltiples',
                 items: [
                     'Podés tener más de un rol a la vez (por ejemplo, Educador y Aux Prog Rama), cada uno con su propio alcance (rama/grupo).',

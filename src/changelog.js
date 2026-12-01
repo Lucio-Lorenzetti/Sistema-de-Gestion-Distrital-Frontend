@@ -7,12 +7,17 @@ export const CHANGELOG = [
   {
     version: '1.6.0',
     fecha: '2026-11-30',
-    titulo: 'Capturas en las peticiones de mejora',
+    titulo: 'Capturas en las peticiones y métricas clickeables',
     cambios: [
       { tipo: 'nuevo', texto: 'Las peticiones de mejora pueden llevar una captura de pantalla adjunta, siempre de forma opcional: se puede enviar con o sin imagen, como hasta ahora.' },
       { tipo: 'nuevo', texto: 'La captura se adjunta eligiendo un archivo (JPG, PNG o WEBP, hasta 4 MB) o pegándola con Ctrl+V dentro del cuadro de texto, útil para capturas de pantalla recién sacadas.' },
       { tipo: 'mejora', texto: 'Las tarjetas muestran la captura y se puede ampliar con un toque; al eliminar una petición también se borra su imagen.' },
       { tipo: 'mejora', texto: 'Los errores al enviar una petición (imagen muy pesada, formato no válido, sin conexión) se explican en castellano.' },
+      { tipo: 'nuevo', texto: 'Todas las tarjetas de métricas son botones: tocar una lleva a la lista que cuenta, ya filtrada. Por ejemplo, "En Revisión" muestra los programas en revisión y "Cursos Abiertos" los cursos abiertos. Vale para Programas, Cursos, Noticias, Biblioteca y los Dashboards del Director, del Developer y del Educador.' },
+      { tipo: 'nuevo', texto: 'La tarjeta cuyo filtro está aplicado se resalta, y tocarla de nuevo quita el filtro. En el celular, al tocarla la página baja hasta la tabla.' },
+      { tipo: 'nuevo', texto: 'Usuarios tiene un filtro nuevo: Todos, Educadores, Pendientes de aprobación y Sin verificar el correo. Lo usan las tarjetas "Educadores Registrados", "Pendientes de aprobación" y "Sin verificar el correo".' },
+      { tipo: 'nuevo', texto: 'Los números de "Mis Programas" del Educador llevan a Programas con el aviso "Solo mis programas", para que la tabla coincida con lo que cuenta el número.' },
+      { tipo: 'mejora', texto: 'El estado de las listas (Programas, Cursos, Noticias, Biblioteca y Usuarios) queda en la dirección: funciona el botón "atrás" y se puede compartir un enlace ya filtrado. Al cambiar de filtro, la tabla vuelve a la página 1.' },
     ],
   },
   {

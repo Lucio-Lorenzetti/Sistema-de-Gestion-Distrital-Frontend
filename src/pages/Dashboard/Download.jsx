@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useFiltroUrl } from '../../hooks/useFiltroUrl';
+import { usePaginaPorFiltro } from '../../hooks/usePaginaPorFiltro';
 import { Link } from 'react-router-dom';
 import {
     BookOpen, FileText, LinkIcon, Plus, ChevronRight, ChevronDown, ChevronLeft,
@@ -34,8 +36,8 @@ const Bibliografia = () => {
     const { authorizedFetch } = useAuthorizedFetch();
     const [items, setItems] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
-    const [currentPage, setCurrentPage] = useState(1);
-    const [filtroTipo, setFiltroTipo] = useState('Todos');
+    const [filtroTipo, setFiltroTipo] = useFiltroUrl('tipo', 'Todos', FILTROS_TIPO.map((f) => f.key));
+    const [currentPage, setCurrentPage] = usePaginaPorFiltro(filtroTipo);
     const [filtroOpen, setFiltroOpen] = useState(false);
     const [expandedId, setExpandedId] = useState(null);
     const [vistaPapelera, setVistaPapelera] = useState(false);
@@ -120,9 +122,9 @@ const Bibliografia = () => {
             {!vistaPapelera && (
             /* MÉTRICAS */
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10 shrink-0">
-                <MetricCard icon={<BookOpen />} title="Total de Documentos" value={`${items.length} En Sistema`} sub="Archivos y links" color="border-scout-primary" />
-                <MetricCard icon={<FileText />} title="Archivos Subidos" value={`${totalArchivos} PDFs/Docs`} sub="Almacenados en servidor" color="border-scout-muted" />
-                <MetricCard icon={<LinkIcon />} title="Links Externos" value={`${totalLinks} Recursos`} sub="Referencias web" color="border-scout-muted" />
+                <MetricCard icon={<BookOpen />} to="/library" title="Total de Documentos" value={`${items.length} En Sistema`} sub="Archivos y links" color="border-scout-primary" />
+                <MetricCard icon={<FileText />} to="/library?tipo=archivo" title="Archivos Subidos" value={`${totalArchivos} PDFs/Docs`} sub="Almacenados en servidor" color="border-scout-muted" />
+                <MetricCard icon={<LinkIcon />} to="/library?tipo=link" title="Links Externos" value={`${totalLinks} Recursos`} sub="Referencias web" color="border-scout-muted" />
                 <Link
                     to="/library/crear"
                     className="bg-scout-primary text-white hover:bg-scout-primary-hover transition-all duration-300 p-6 rounded-2xl flex flex-col justify-between text-left group cursor-pointer border border-scout-primary h-30 shadow-sm hover:shadow-md"
@@ -146,7 +148,7 @@ const Bibliografia = () => {
                 {vistaPapelera ? (
                     <PapeleraDocumentacionTable items={papelera} isLoading={isLoadingPapelera} onRestaurado={handleRestaurado} />
                 ) : (
-                <div className="bg-scout-bg-card rounded-[2rem] border border-scout-border p-5 sm:p-8 shadow-sm flex flex-col" style={{ minHeight: 0 }}>
+                <div id="listado" className="scroll-mt-4 bg-scout-bg-card rounded-[2rem] border border-scout-border p-5 sm:p-8 shadow-sm flex flex-col" style={{ minHeight: 0 }}>
                     <div className="flex items-center justify-between shrink-0">
                         <h2 className="text-xl font-black uppercase tracking-tight text-scout-primary shrink-0">Biblioteca Disponible</h2>
                         <div className="relative" ref={filtroRef}>

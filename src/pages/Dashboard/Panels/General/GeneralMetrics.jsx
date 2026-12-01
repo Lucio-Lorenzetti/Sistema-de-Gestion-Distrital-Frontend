@@ -28,7 +28,7 @@ const GeneralMetrics = ({ programas = [] }) => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:col-span-3">
             <MetricCard
                 icon={<Users />}
-                title="Educadores Registrados"
+                to="/usuarios?filtro=educadores" title="Educadores Registrados"
                 value={cargandoUsuarios ? '—' : `${totalEducadores} Educadores`}
                 sub="Con el rol de Educador asignado"
                 color="border-scout-primary"
@@ -36,7 +36,7 @@ const GeneralMetrics = ({ programas = [] }) => {
 
             <MetricCard
                 icon={<ShieldCheck />}
-                title="Programas Aprobados"
+                to="/gestion-programas?estado=aprobado" title="Programas Aprobados"
                 value={`${totalAprobados} Programas`}
                 sub="Ya cerrados y visibles"
                 color="border-scout-muted"
@@ -44,7 +44,7 @@ const GeneralMetrics = ({ programas = [] }) => {
 
             <MetricCard
                 icon={<FileText />}
-                title="Programas en Revisión"
+                to="/gestion-programas?estado=enviado" title="Programas en Revisión"
                 value={`${totalEnRevision} Programas`}
                 sub="Esperando aprobación o con comentarios abiertos"
                 color="border-scout-muted"
@@ -52,7 +52,7 @@ const GeneralMetrics = ({ programas = [] }) => {
 
             <MetricCard
                 icon={<Newspaper />}
-                title="Noticias Publicadas"
+                to="/noticias-internas?estado=Publicada" title="Noticias Publicadas"
                 value={`${totalPublicadas} Publicadas`}
                 sub="Visibles en el portal público"
                 color="border-scout-border"

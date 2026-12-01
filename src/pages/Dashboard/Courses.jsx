@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useFiltroUrl } from '../../hooks/useFiltroUrl';
+import { usePaginaPorFiltro } from '../../hooks/usePaginaPorFiltro';
 import { Link } from 'react-router-dom';
 import api from '../../api/axios';
 import {
@@ -55,8 +57,8 @@ const CategoriaBadge = ({ categoria }) => (
 const GestionCursos = () => {
   const [cursos, setCursos] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [filtroEstado, setFiltroEstado] = useState('Todos');
+  const [filtroEstado, setFiltroEstado] = useFiltroUrl('estado', 'Todos', FILTROS_ESTADO.map((f) => f.key));
+  const [currentPage, setCurrentPage] = usePaginaPorFiltro(filtroEstado);
   const [filtroOpen, setFiltroOpen] = useState(false);
   const [expandedId, setExpandedId] = useState(null);
   const [vistaPapelera, setVistaPapelera] = useState(false);
@@ -167,9 +169,9 @@ const GestionCursos = () => {
       {!vistaPapelera && (
       /* MÉTRICAS */
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10 shrink-0">
-        <MetricCard icon={<CalendarCheck />} title="Cursos Abiertos" value={`${totalAbiertos} Activos`} sub="Inscripción disponible" color="border-scout-primary" />
-        <MetricCard icon={<CalendarClock />} title="Cursos Cerrados" value={`${totalCerrados} Cerrados`} sub="Inscripción finalizada" color="border-scout-muted" />
-        <MetricCard icon={<CalendarOff />} title="Cursos Finalizados" value={`${totalFinalizados} Finalizados`} sub="Ciclo completo" color="border-scout-muted" />
+        <MetricCard icon={<CalendarCheck />} to="/gestion-cursos/administrar?estado=Abierto" title="Cursos Abiertos" value={`${totalAbiertos} Activos`} sub="Inscripción disponible" color="border-scout-primary" />
+        <MetricCard icon={<CalendarClock />} to="/gestion-cursos/administrar?estado=Cerrado" title="Cursos Cerrados" value={`${totalCerrados} Cerrados`} sub="Inscripción finalizada" color="border-scout-muted" />
+        <MetricCard icon={<CalendarOff />} to="/gestion-cursos/administrar?estado=Finalizado" title="Cursos Finalizados" value={`${totalFinalizados} Finalizados`} sub="Ciclo completo" color="border-scout-muted" />
         <Link
           to="/gestion-cursos/crear"
           className="bg-scout-primary text-white hover:bg-scout-primary-hover transition-all duration-300 p-6 rounded-2xl flex flex-col justify-between text-left group cursor-pointer border border-scout-primary h-30 shadow-sm hover:shadow-md"
@@ -193,7 +195,7 @@ const GestionCursos = () => {
         {vistaPapelera ? (
           <PapeleraCursosTable cursos={papelera} isLoading={isLoadingPapelera} onRestaurado={handleRestaurado} />
         ) : (
-        <div className="bg-scout-bg-card rounded-[2rem] border border-scout-border p-5 sm:p-8 shadow-sm flex flex-col" style={{ minHeight: 0 }}>
+        <div id="listado" className="scroll-mt-4 bg-scout-bg-card rounded-[2rem] border border-scout-border p-5 sm:p-8 shadow-sm flex flex-col" style={{ minHeight: 0 }}>
           <div className="flex items-center justify-between shrink-0">
             <h2 className="text-xl font-black uppercase tracking-tight text-scout-primary shrink-0">Cursos Publicados</h2>
             <div className="relative" ref={filtroRef}>

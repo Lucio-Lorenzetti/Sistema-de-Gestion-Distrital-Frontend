@@ -58,9 +58,9 @@ const Programs = () => {
             {!vistaPapelera && (
                 /* MÉTRICAS */
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10 shrink-0">
-                    <MetricCard icon={<ClipboardList />} title="Total de Programas" value={`${programas.length} En Sistema`} sub="Según tu alcance de visibilidad" color="border-scout-primary" />
-                    <MetricCard icon={<CheckCircle2 />} title="Publicados" value={`${totalPublicados} Programas`} sub="Ya cerrados y visibles" color="border-scout-muted" />
-                    <MetricCard icon={<Clock />} title="En Revisión" value={`${totalRevision} Programas`} sub="Esperando feedback" color="border-scout-muted" />
+                    <MetricCard icon={<ClipboardList />} to="/gestion-programas" title="Total de Programas" value={`${programas.length} En Sistema`} sub="Según tu alcance de visibilidad" color="border-scout-primary" />
+                    <MetricCard icon={<CheckCircle2 />} to="/gestion-programas?estado=aprobado" title="Publicados" value={`${totalPublicados} Programas`} sub="Ya cerrados y visibles" color="border-scout-muted" />
+                    <MetricCard icon={<Clock />} to="/gestion-programas?estado=enviado" title="En Revisión" value={`${totalRevision} Programas`} sub="Esperando feedback" color="border-scout-muted" />
                     {role === ROLES.EDUCADOR ? (
                         <Link
                             to="/gestion-programas/crear"
@@ -78,7 +78,7 @@ const Programs = () => {
                             </div>
                         </Link>
                     ) : (
-                        <MetricCard icon={<Edit3 />} title="Borradores" value={`${totalBorradores} Programas`} sub="En armado colaborativo" color="border-scout-muted" />
+                        <MetricCard icon={<Edit3 />} to="/gestion-programas?estado=borrador" title="Borradores" value={`${totalBorradores} Programas`} sub="En armado colaborativo" color="border-scout-muted" />
                     )}
                 </div>
             )}

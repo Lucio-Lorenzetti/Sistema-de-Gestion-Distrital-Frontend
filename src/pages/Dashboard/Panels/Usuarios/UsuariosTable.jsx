@@ -1,4 +1,6 @@
 // src/pages/Dashboard/Panels/Usuarios/UsuariosTable.jsx
+import { useFiltroUrl } from '../../../../hooks/useFiltroUrl';
+import { usePaginaPorFiltro } from '../../../../hooks/usePaginaPorFiltro';
 import React, { useState, useMemo } from 'react';
 import { confirmar } from '../../../../store/useConfirmStore';
 import { Users, Trash2, ShieldPlus, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -10,6 +12,22 @@ import { claseColorRol } from './rolColores';
 import { rolesVisibles, nombreRolConScope } from './rolDisplay';
 
 const ITEMS_PER_PAGE = 8;
+
+// Qué usuarios mostrar. Lo cambian este desplegable y las tarjetas de métricas del
+// Dashboard (Educadores registrados, Pendientes de aprobación, Sin verificar el correo).
+const FILTROS_VISTA = [
+    { key: 'todos', label: 'Todos' },
+    { key: 'educadores', label: 'Educadores' },
+    { key: 'pendientes', label: 'Pendientes de aprobación' },
+    { key: 'sin-verificar', label: 'Sin verificar el correo' },
+];
+
+const cumpleVista = (usuario, vista) => {
+    if (vista === 'educadores') return (usuario.roles ?? []).some((r) => r.nombre.toLowerCase() === 'educador');
+    if (vista === 'pendientes') return !usuario.activo;
+    if (vista === 'sin-verificar') return !usuario.email_verified_at;
+    return true;
+};
 
 const FILTROS_ALCANCE = [
     { key: 'Todos', label: 'Todos' },
@@ -33,10 +51,11 @@ const UsuariosTable = ({ usuarios, isLoading, onCambio, grupos = [], ramas = [] 
     const esDeveloper = roleNames.includes('developer');
     const esDirectorODeveloper = roleNames.includes('director') || esDeveloper;
 
-    const [currentPage, setCurrentPage] = useState(1);
+    const [filtroVista, setFiltroVista] = useFiltroUrl('filtro', 'todos', FILTROS_VISTA.map((f) => f.key));
     const [filtroAlcance, setFiltroAlcance] = useState('Todos');
     const [filtroGrupoEspecifico, setFiltroGrupoEspecifico] = useState('Todos');
     const [filtroRama, setFiltroRama] = useState('Todos');
+    const [currentPage, setCurrentPage] = usePaginaPorFiltro(`${filtroVista}|${filtroAlcance}|${filtroGrupoEspecifico}|${filtroRama}`);
     const [eliminandoId, setEliminandoId] = useState(null);
     const [usuarioAAsignar, setUsuarioAAsignar] = useState(null);
     const [error, setError] = useState(null);
@@ -51,21 +70,23 @@ const UsuariosTable = ({ usuarios, isLoading, onCambio, grupos = [], ramas = [] 
     );
 
     const usuariosFiltrados = useMemo(() => {
+        const base = usuarios.filter((u) => cumpleVista(u, filtroVista));
+
         if (esDirectorODeveloper) {
-            if (filtroAlcance === 'Distrito') return usuarios.filter((u) => !grupoIdDeUsuario(u));
+            if (filtroAlcance === 'Distrito') return base.filter((u) => !grupoIdDeUsuario(u));
             if (filtroAlcance === 'Grupos') {
-                const deGrupo = usuarios.filter((u) => grupoIdDeUsuario(u));
+                const deGrupo = base.filter((u) => grupoIdDeUsuario(u));
                 if (filtroGrupoEspecifico === 'Todos') return deGrupo;
                 return deGrupo.filter((u) => Number(grupoIdDeUsuario(u)) === Number(filtroGrupoEspecifico));
             }
-            return usuarios;
+            return base;
         }
 
         // Vista de Jefe de Grupo: filtro por rama (Educadores/Aux Prog Rama de su grupo).
-        if (filtroRama === 'Todos') return usuarios;
+        if (filtroRama === 'Todos') return base;
         const ramaId = ramas.find((r) => r.nombre === filtroRama)?.id;
-        return usuarios.filter((u) => Number(ramaIdDeUsuario(u)) === Number(ramaId));
-    }, [usuarios, esDirectorODeveloper, filtroAlcance, filtroGrupoEspecifico, filtroRama, ramas]);
+        return base.filter((u) => Number(ramaIdDeUsuario(u)) === Number(ramaId));
+    }, [usuarios, filtroVista, esDirectorODeveloper, filtroAlcance, filtroGrupoEspecifico, filtroRama, ramas]);
 
     const totalPages = Math.ceil(usuariosFiltrados.length / ITEMS_PER_PAGE) || 1;
     const usuariosPagina = usuariosFiltrados.slice(
@@ -101,7 +122,7 @@ const UsuariosTable = ({ usuarios, isLoading, onCambio, grupos = [], ramas = [] 
     };
 
     return (
-        <div className="bg-scout-bg-card rounded-[2rem] border border-scout-border p-5 sm:p-8 shadow-sm flex flex-col" style={{ minHeight: 420 }}>
+        <div id="listado" className="scroll-mt-4 bg-scout-bg-card rounded-[2rem] border border-scout-border p-5 sm:p-8 shadow-sm flex flex-col" style={{ minHeight: 420 }}>
             {error && (
                 <div className="mb-5 px-5 py-4 bg-scout-accent-light border border-scout-accent/20 rounded-2xl text-xs font-bold text-scout-accent uppercase tracking-wide shrink-0">
                     {error}
@@ -110,6 +131,7 @@ const UsuariosTable = ({ usuarios, isLoading, onCambio, grupos = [], ramas = [] 
             <div className="flex items-center justify-between shrink-0 flex-wrap gap-3">
                 <h2 className="text-xl font-black uppercase tracking-tight text-scout-primary shrink-0">Usuarios</h2>
                 <div className="flex items-center gap-2 flex-wrap">
+                    <FiltroDropdown options={FILTROS_VISTA} value={filtroVista} onChange={setFiltroVista} />
                     {esDirectorODeveloper ? (
                         <>
                             <FiltroDropdown options={FILTROS_ALCANCE} value={filtroAlcance} onChange={handleFiltroAlcanceChange} />

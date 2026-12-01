@@ -1,4 +1,6 @@
 // src/pages/Dashboard/News.jsx
+import { useFiltroUrl } from '../../hooks/useFiltroUrl';
+import { usePaginaPorFiltro } from '../../hooks/usePaginaPorFiltro';
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -27,8 +29,8 @@ const News = () => {
     const { authorizedFetch } = useAuthorizedFetch();
     const [noticias, setNoticias] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
-    const [currentPage, setCurrentPage] = useState(1);
-    const [filtroEstado, setFiltroEstado] = useState('Todas');
+    const [filtroEstado, setFiltroEstado] = useFiltroUrl('estado', 'Todas', FILTROS_ESTADO.map((f) => f.key));
+    const [currentPage, setCurrentPage] = usePaginaPorFiltro(filtroEstado);
     const [filtroOpen, setFiltroOpen] = useState(false);
     const [expandedId, setExpandedId] = useState(null);
     const [vistaPapelera, setVistaPapelera] = useState(false);
@@ -123,9 +125,9 @@ const News = () => {
             {!vistaPapelera && (
             /* MÉTRICAS */
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10 shrink-0">
-                <MetricCard icon={<Newspaper />} title="Noticias Publicadas" value={`${totalPublicadas} Artículos`} sub="Visibles en Home" color="border-scout-primary" />
-                <MetricCard icon={<Edit3 />} title="Noticias en Borrador" value={`${totalBorradores} Guardadas`} sub="Pendientes de revisión" color="border-scout-muted" />
-                <MetricCard icon={<Newspaper />} title="Total de Noticias" value={`${noticias.length} En Sistema`} sub="Todas las categorías" color="border-scout-muted" />
+                <MetricCard icon={<Newspaper />} to="/noticias-internas?estado=Publicada" title="Noticias Publicadas" value={`${totalPublicadas} Artículos`} sub="Visibles en Home" color="border-scout-primary" />
+                <MetricCard icon={<Edit3 />} to="/noticias-internas?estado=Borrador" title="Noticias en Borrador" value={`${totalBorradores} Guardadas`} sub="Pendientes de revisión" color="border-scout-muted" />
+                <MetricCard icon={<Newspaper />} to="/noticias-internas" title="Total de Noticias" value={`${noticias.length} En Sistema`} sub="Todas las categorías" color="border-scout-muted" />
                 <Link
                     to="/noticias-internas/crear"
                     className="bg-scout-primary text-white hover:bg-scout-primary-hover transition-all duration-300 p-6 rounded-2xl flex flex-col justify-between text-left group cursor-pointer border border-scout-primary h-30 shadow-sm hover:shadow-md"
@@ -149,7 +151,7 @@ const News = () => {
                 {vistaPapelera ? (
                     <PapeleraNoticiasTable noticias={papelera} isLoading={isLoadingPapelera} onRestaurado={handleRestaurado} />
                 ) : (
-                <div className="bg-scout-bg-card rounded-[2rem] border border-scout-border p-5 sm:p-8 shadow-sm flex flex-col" style={{ minHeight: 0 }}>
+                <div id="listado" className="scroll-mt-4 bg-scout-bg-card rounded-[2rem] border border-scout-border p-5 sm:p-8 shadow-sm flex flex-col" style={{ minHeight: 0 }}>
                     <div className="flex items-center justify-between shrink-0">
                         <h2 className="text-xl font-black uppercase tracking-tight text-scout-primary shrink-0">Noticias Publicadas</h2>
                         <div className="relative" ref={filtroRef}>
