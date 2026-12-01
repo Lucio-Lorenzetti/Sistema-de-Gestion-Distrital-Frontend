@@ -163,6 +163,7 @@ export const SECCIONES_AYUDA = [
                 items: [
                     'Solo vos ves esta sección. Es el roadmap de próximas versiones: agregás tus propias ideas (entran directo a "Próxima versión", sin necesitar aprobación) y triageás las que te llegan de Director en "Pendientes de revisar" (aceptar o descartar).',
                     'Cada idea tiene una prioridad (Alta/Media/Baja) que podés poner al cargarla, y cambiar o sacar en cualquier momento desde la propia tarjeta.',
+                    'Las ideas, tuyas o de Director, pueden llevar una captura adjunta (opcional). Al cargar la tuya la elegís o la pegás con Ctrl+V en el cuadro de texto; en las tarjetas se ve en miniatura y se amplía con un toque.',
                     'Las tarjetas se ordenan por prioridad (Alta primero, después Media, después Baja) y, dentro de cada prioridad, por antigüedad (la más vieja primero).',
                     'El Asistente IA te ayuda a pensar ideas nuevas, con el roadmap actual como contexto para no repetir lo que ya está cargado — necesita que esté configurada una API key de Gemini (GEMINI_API_KEY) para funcionar.',
                     'Al final de la página está el Historial de versiones: cada versión con su fecha y los cambios que trajo (nuevo, mejora o corrección). La versión actual figura arriba a la derecha y en el menú lateral.',
@@ -179,6 +180,7 @@ export const SECCIONES_AYUDA = [
                 subtitulo: '',
                 items: [
                     'Solo vos ves esta sección. Desde acá le proponés ideas al Developer para versiones futuras del sistema — quedan "Pendiente" hasta que las revise.',
+                    'Si te sirve mostrar algo, podés adjuntar una captura de pantalla (opcional): elegís el archivo o la pegás con Ctrl+V dentro del cuadro de texto. Acepta JPG, PNG o WEBP de hasta 4 MB.',
                     'Podés ver el estado de cada una que mandaste (Pendiente, Próxima versión, Descartada, Implementada), pero no podés cambiarlo vos — eso lo decide Developer.',
                 ],
             },

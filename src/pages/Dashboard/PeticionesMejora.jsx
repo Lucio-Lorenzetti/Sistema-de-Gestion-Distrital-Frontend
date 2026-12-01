@@ -4,11 +4,16 @@ import { Lightbulb } from 'lucide-react';
 import { useFeatureRequests } from './Panels/Actualizaciones/useFeatureRequests';
 import PeticionCard from './Panels/Actualizaciones/PeticionCard';
 import PrioridadSelector from './Panels/Actualizaciones/PrioridadSelector';
+import AdjuntarCaptura from './Panels/Actualizaciones/AdjuntarCaptura';
+import { imagenPegada, validarCaptura } from '../../utils/capturas';
+import { mensajeDeError } from '../../utils/mensajeDeError';
 
 const PeticionesMejora = () => {
     const { peticiones, isLoading, crearPeticion } = useFeatureRequests();
     const [contenido, setContenido] = useState('');
     const [prioridad, setPrioridad] = useState('media');
+    const [imagen, setImagen] = useState(null);
+    const [errorImagen, setErrorImagen] = useState(null);
     const [enviando, setEnviando] = useState(false);
     const [error, setError] = useState(null);
     const [ok, setOk] = useState(false);
@@ -20,15 +25,28 @@ const PeticionesMejora = () => {
         setOk(false);
         setEnviando(true);
         try {
-            await crearPeticion(contenido.trim(), { prioridad });
+            await crearPeticion(contenido.trim(), { prioridad, imagen });
             setContenido('');
             setPrioridad('media');
+            setImagen(null);
+            setErrorImagen(null);
             setOk(true);
         } catch (err) {
-            setError(err.message);
+            setError(mensajeDeError(err, 'No se pudo enviar la petición.'));
         } finally {
             setEnviando(false);
         }
+    };
+
+    // Ctrl+V con una captura en el portapapeles: se adjunta en vez de pegar texto.
+    const handlePegar = (e) => {
+        const pegada = imagenPegada(e);
+        if (!pegada) return;
+        e.preventDefault();
+        const resultado = validarCaptura(pegada);
+        if (resultado.error) return setErrorImagen(resultado.error);
+        setErrorImagen(null);
+        setImagen(resultado.archivo);
     };
 
     return (
@@ -57,10 +75,14 @@ const PeticionesMejora = () => {
                     <textarea
                         value={contenido}
                         onChange={(e) => setContenido(e.target.value)}
+                        onPaste={handlePegar}
                         rows={3}
                         placeholder="Contame qué te gustaría que tenga el sistema..."
                         className="w-full border border-scout-border rounded-xl p-3 text-sm bg-scout-bg-panel/50 text-scout-ink font-medium focus:outline-none focus:border-scout-primary transition-colors resize-none"
                     />
+                    <div className="mt-3">
+                        <AdjuntarCaptura archivo={imagen} onChange={setImagen} error={errorImagen} onError={setErrorImagen} disabled={enviando} />
+                    </div>
                     <div className="mt-3">
                         <PrioridadSelector value={prioridad} onChange={setPrioridad} />
                     </div>

@@ -26,10 +26,20 @@ export const useFeatureRequests = () => {
         queryFn: () => authorizedFetch('/peticiones-mejora'),
     });
 
-    const crearPeticion = async (contenido, { estado, prioridad } = {}) => {
-        const body = { contenido };
-        if (estado) body.estado = estado;
-        if (prioridad) body.prioridad = prioridad;
+    // `imagen` es opcional: sin captura se manda JSON como siempre; con captura, multipart.
+    const crearPeticion = async (contenido, { estado, prioridad, imagen } = {}) => {
+        let body;
+        if (imagen) {
+            body = new FormData();
+            body.append('contenido', contenido);
+            if (estado) body.append('estado', estado);
+            if (prioridad) body.append('prioridad', prioridad);
+            body.append('imagen', imagen);
+        } else {
+            body = { contenido };
+            if (estado) body.estado = estado;
+            if (prioridad) body.prioridad = prioridad;
+        }
         const nueva = await authorizedFetch('/peticiones-mejora', { method: 'POST', body });
         queryClient.setQueryData(QUERY_KEY, (prev) => [nueva, ...(prev ?? [])]);
     };
