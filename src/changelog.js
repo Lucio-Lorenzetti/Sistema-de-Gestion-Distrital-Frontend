@@ -5,6 +5,15 @@
 // tipo: 'nuevo' | 'mejora' | 'fix'
 export const CHANGELOG = [
   {
+    version: '1.6.1',
+    fecha: '2026-11-30',
+    titulo: 'Mails con la identidad del Distrito',
+    cambios: [
+      { tipo: 'mejora', texto: 'Los mails del sistema (recuperar contraseña, avisos de cambio de contraseña o de correo, notificaciones) llevan el escudo del Distrito en el encabezado, en lugar del logo de Laravel.' },
+      { tipo: 'mejora', texto: 'El pie de los mails está en español y con el nombre del Distrito, y el botón principal usa el celeste de la marca.' },
+    ],
+  },
+  {
     version: '1.6.0',
     fecha: '2026-11-30',
     titulo: 'Capturas en las peticiones y métricas clickeables',
