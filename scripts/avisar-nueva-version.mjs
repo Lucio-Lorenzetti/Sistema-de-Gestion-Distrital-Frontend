@@ -18,7 +18,7 @@ import { CHANGELOG } from '../src/changelog.js';
 
 const INTENTOS = 3;
 const ESPERA_ENTRE_INTENTOS_MS = 5_000;
-// Render (plan gratuito) tarda en despertar si estaba dormido: se le da tiempo.
+// El backend es una función serverless: el primer pedido tras un rato sin uso es más lento.
 const TIMEOUT_POR_INTENTO_MS = 60_000;
 
 const log = (mensaje) => console.log(`[aviso de versión] ${mensaje}`);
@@ -63,7 +63,7 @@ async function main() {
 
             // Un 4xx (secreto mal cargado, versión inválida) no mejora reintentando.
             if (respuesta.status >= 400 && respuesta.status < 500) {
-                log(`El backend rechazó el aviso (HTTP ${respuesta.status}). Revisá AVISO_VERSION_SECRET en Vercel y en Render.`);
+                log(`El backend rechazó el aviso (HTTP ${respuesta.status}). Revisá que AVISO_VERSION_SECRET sea igual en los dos proyectos de Vercel (frontend y backend) y que el backend se haya redesplegado después de cargarla.`);
                 return;
             }
 
